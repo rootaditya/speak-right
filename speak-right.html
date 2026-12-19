@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speak Right - English Grammar Practice</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1d2430; --muted:#5f6b7a; --line:#e3ded4;
+  --accent:#1f6f5c; --accent-soft:#e6f1ee; --accent-ink:#14503f;
+  --good:#1d7a4f; --good-bg:#e8f6ee; --bad:#b3341f; --bad-bg:#fdecea;
+  --warn:#8a5a00; --warn-bg:#fdf3e0;
+  --radius:14px; --shadow:0 1px 2px rgba(29,36,48,.06),0 8px 24px rgba(29,36,48,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14181d; --panel:#1c2127; --ink:#e9edf2; --muted:#9aa6b3; --line:#2c333b;
+    --accent:#4bbf9c; --accent-soft:#1d332e; --accent-ink:#9fe6d1;
+    --good:#5cd08e; --good-bg:#16301f; --bad:#ff8a72; --bad-bg:#33191a;
+    --warn:#e5b45f; --warn-bg:#302614;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 80px}
+header.top{
+  background:var(--panel); border-bottom:1px solid var(--line);
+  position:sticky; top:0; z-index:20;
+}
+.top-in{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.2px;display:flex;align-items:center;gap:9px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--accent);display:inline-block}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.bar{width:150px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.bar-label{font-size:13px;color:var(--muted);white-space:nowrap}
+h1{font-size:30px;line-height:1.25;margin:34px 0 10px;letter-spacing:-.5px}
+h2{font-size:22px;margin:32px 0 10px;letter-spacing:-.3px}
+h3{font-size:17px;margin:22px 0 6px}
+p.lede{color:var(--muted);font-size:17px;margin:0 0 22px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:20px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);text-align:left;font:inherit;color:inherit;
+  cursor:pointer;transition:transform .12s ease,border-color .12s ease;width:100%;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .num{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card .ttl{font-weight:650;font-size:18px;margin:6px 0 4px;letter-spacing:-.2px}
+.card .sub{font-size:14px;color:var(--muted);line-height:1.5}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;margin-top:12px}
+.pill.todo{background:var(--line);color:var(--muted)}
+.pill.done{background:var(--good-bg);color:var(--good)}
+.pill.part{background:var(--warn-bg);color:var(--warn)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 4px;box-shadow:var(--shadow);margin-top:18px}
+.panel.pad{padding-bottom:22px}
+.rule{border-left:3px solid var(--accent);padding:2px 0 2px 15px;margin:18px 0}
+.rule .rt{display:block;font-weight:700;margin-bottom:5px}
+.ex{font-size:15.5px;margin:3px 0}
+.ex.y::before{content:"\2713";color:var(--good);font-weight:700;margin-right:8px}
+.ex.n::before{content:"\2717";color:var(--bad);font-weight:700;margin-right:8px}
+.ex.n{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:650}
+td.x{color:var(--bad)} td.v{color:var(--good)}
+.tablewrap{overflow-x:auto}
+button.btn{
+  font:inherit;font-weight:600;border:1px solid transparent;border-radius:10px;
+  padding:11px 20px;cursor:pointer;background:var(--accent);color:#fff;transition:opacity .12s ease
+}
+button.btn:hover{opacity:.9}
+button.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+button.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.back{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:0;margin-top:26px;display:inline-flex;gap:7px;align-items:center}
+.back:hover{color:var(--accent)}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);gap:12px;flex-wrap:wrap}
+.qbar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 22px}
+.qbar > i{display:block;height:100%;background:var(--accent);transition:width .3s ease}
+.qtext{font-size:20px;font-weight:600;line-height:1.5;margin:0 0 18px;letter-spacing:-.2px}
+.opt{
+  display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--panel);
+  border:1.5px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:10px;cursor:pointer;
+  transition:border-color .12s ease,background .12s ease;
+}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt .key{display:inline-block;width:24px;font-weight:700;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+input.fill{
+  font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;
+  background:var(--panel);color:var(--ink);width:100%;max-width:320px
+}
+input.fill:focus{outline:none;border-color:var(--accent)}
+.fb{border-radius:12px;padding:15px 17px;margin-top:16px;font-size:15.5px;border:1px solid}
+.fb.ok{background:var(--good-bg);border-color:var(--good);}
+.fb.no{background:var(--bad-bg);border-color:var(--bad);}
+.fb .hd{font-weight:700;margin-bottom:6px;font-size:15px}
+.fb .hd.ok{color:var(--good)} .fb .hd.no{color:var(--bad)}
+.fb p{margin:7px 0}
+.fb .tip{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted)}
+.score{font-size:54px;font-weight:700;letter-spacing:-2px;line-height:1}
+.score small{font-size:20px;color:var(--muted);font-weight:500;letter-spacing:0}
+.review{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.review .q{font-weight:600;margin-bottom:4px}
+.review .ans{font-size:15px;color:var(--muted)}
+.review .ans b{color:var(--good)}
+.review .ans s{color:var(--bad);text-decoration-color:var(--bad)}
+.hide{display:none}
+footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:44px}
+@media(max-width:560px){
+  body{font-size:16px} h1{font-size:25px} .qtext{font-size:18px}
+  .top-in{padding:12px 16px} .wrap{padding:0 16px 60px} .bar{width:96px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="dot"></span>
+      <span>Speak Right<small>Build correct sentences, gain confidence</small></span>
+    </div>
+    <div class="top-right">
+      <span class="bar-label" id="progLabel">0 of 10 modules</span>
+      <span class="bar"><i id="progBar"></i></span>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="app"></div>
+<footer>10 modules &middot; 10 tests &middot; 100 questions &middot; Works offline, nothing is stored anywhere</footer>
+<script>
+const MODULES = [
+{
+ title:"Nouns, Articles and Plurals",
+ sub:"a, an, the, and which nouns can take a number in front of them",
+ goal:"Stop dropping articles and stop adding -s to words that never take one.",
+ rules:[
+  {t:"Use <b>a</b> before a consonant SOUND, <b>an</b> before a vowel SOUND",
+   ex:[["y","an hour, an MBA, an honest man (the sound matters, not the letter)"],["y","a university, a European trip, a one-day match"],["n","an university, a hour"]]},
+  {t:"Use <b>the</b> when both of you know exactly which one",
+   ex:[["y","I met a manager today. The manager was very helpful."],["y","the Ganga, the Himalayas, the sun, the office we visited"],["n","Close door (missing the)"]]},
+  {t:"Uncountable nouns never take a plural -s and never take a/an",
+   ex:[["y","information, advice, furniture, luggage, equipment, work, feedback, staff"],["y","She gave me some useful information and two pieces of advice."],["n","informations, advices, furnitures, luggages, a feedback"]]},
+  {t:"Every singular countable noun needs a word in front of it",
+   ex:[["y","I am an engineer. / She bought a car. / Pass me the file."],["n","I am engineer. / She bought car."]]},
+  {t:"Irregular plurals do not take -s",
+   ex:[["y","child &rarr; children, man &rarr; men, woman &rarr; women, foot &rarr; feet, person &rarr; people"],["n","childrens, mens, peoples"]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["Please send me the informations","Please send me the information"],
+  ["He gave me many advices","He gave me a lot of advice"],
+  ["We bought new furnitures","We bought new furniture"],
+  ["I have a doubt in this chapter","I have a question about this chapter"],
+  ["Kindly revert with the details","Please reply with the details"]
+ ]},
+ qs:[
+  {q:"I need ___ hour to finish this work.",o:["a","an","the","no word"],a:1,
+   w:["\"A\" goes before a consonant sound. Hour is spelt with h but the h is silent, so it starts with a vowel sound.",
+      "Correct. Hour sounds like \"our\", a vowel sound, so it takes an.",
+      "\"The hour\" points to one specific hour we have already talked about. Here you mean any single hour.",
+      "Hour is a singular countable noun, so it must have an article in front of it."],
+   tip:"Say the word out loud. Vowel sound = an."},
+  {q:"Which sentence is correct?",o:["I have many works today.","I have a lot of work today.","I have many work today.","I have much works today."],a:1,
+   w:["Work in the sense of tasks is uncountable, so it has no plural form.",
+      "Correct. Work is uncountable, and \"a lot of\" is used with uncountable nouns.",
+      "Many is only used with countable plurals: many tasks, many emails. Work is uncountable.",
+      "Much is right for uncountables, but then the noun cannot be plural. \"Much work\" would be fine."],
+   tip:"Countable: many files. Uncountable: much work, a lot of work."},
+  {q:"She gave me some useful ___ about the course.",o:["informations","information","an information","information's"],a:1,
+   w:["Information has no plural form in English, even when there are many facts.",
+      "Correct. Information is uncountable, so it stays singular with no article.",
+      "Uncountable nouns cannot take a or an. If you need one unit, say \"a piece of information\".",
+      "The apostrophe shows possession, not plural."],
+   tip:"One unit of an uncountable noun: a piece of information / advice / furniture."},
+  {q:"___ Ganga flows through north India.",o:["A","An","The","No article"],a:2,
+   w:["A is used for one of many unknown things. There is only one Ganga.",
+      "Same problem, and Ganga does not begin with a vowel sound.",
+      "Correct. Rivers, seas, mountain ranges and unique things take the: the Ganga, the Himalayas, the sun.",
+      "Names of rivers always take the in English, unlike names of cities or states."],
+   tip:"the Ganga, the Bay of Bengal, the Nilgiris. But: Mumbai, Kerala, Mount Everest."},
+  {q:"Which sentence is correct?",o:["We bought two new furnitures.","We bought two new pieces of furniture.","We bought a furniture.","We bought two new furniture."],a:1,
+   w:["Furniture is uncountable, so it never takes -s.",
+      "Correct. To count an uncountable noun, use a counter such as piece, item or set.",
+      "Uncountable nouns cannot take a. Say \"a piece of furniture\" or name the item: a chair.",
+      "The noun form is right, but a number cannot sit directly in front of an uncountable noun."],
+   tip:"Count them with a helper word: two pieces of furniture, three items of luggage."},
+  {q:"He is ___ engineer at a startup in Bengaluru.",o:["a","an","the","no article"],a:1,
+   w:["Engineer begins with the vowel sound /e/, so a does not fit.",
+      "Correct. An goes before a vowel sound, and jobs take a or an: an engineer, a doctor.",
+      "The would mean the only engineer we both already know about.",
+      "Job titles after is / am / are always need a or an in English."],
+   tip:"I am a teacher. She is an architect. Never \"I am teacher\"."},
+  {q:"I finally met ___ manager you told me about last week.",o:["a","an","the","no article"],a:2,
+   w:["A introduces someone new. This manager was already mentioned.",
+      "Wrong sound and wrong idea: manager starts with a consonant sound.",
+      "Correct. The listener knows exactly which manager, because you spoke about him earlier.",
+      "A singular countable noun cannot stand alone."],
+   tip:"First mention: a. Second mention: the."},
+  {q:"Pick the correct plural.",o:["childs","childrens","children","childs'"],a:2,
+   w:["Child does not follow the -s rule.",
+      "Children is already plural, so adding -s doubles it.",
+      "Correct. Child &rarr; children, man &rarr; men, foot &rarr; feet.",
+      "The apostrophe marks possession, not plural."],
+   tip:"Irregular plurals: children, men, women, feet, teeth, people."},
+  {t:"fill",q:"Type the correct plural of the word in brackets: \"I packed two [box] for the trip.\"",hint:"one word",
+   acc:["boxes"],a:"boxes",
+   w:"Words ending in -x, -s, -ch, -sh or -ss add -es, not just -s: boxes, buses, watches, dishes, classes.",
+   tip:"box &rarr; boxes, bus &rarr; buses, watch &rarr; watches."},
+  {t:"fill",q:"Type a or an: \"He waited for ___ hour outside the office.\"",hint:"a or an",
+   acc:["an"],a:"an",
+   w:"Hour begins with a silent h, so the first sound is a vowel. Vowel sound takes an.",
+   tip:"an hour, an honest reply, but a university, a one-day trip."}
+ ]
+},
+{
+ title:"Pronouns and Word Order",
+ sub:"I or me, its or it's, and where each word sits in the sentence",
+ goal:"Fix the small pronoun slips that everyone notices when you speak.",
+ rules:[
+  {t:"Subject pronouns do the action; object pronouns receive it",
+   ex:[["y","Subject: I, he, she, we, they. Object: me, him, her, us, them."],["y","My friend and I went to the meeting. / Send the file to my friend and me."],["n","Me and my friend went. / Send the file to my friend and I."]]},
+  {t:"Test it by removing the other person",
+   ex:[["y","\"Send it to me\" sounds right, so \"Send it to Ravi and me\" is right."],["n","\"Send it to I\" sounds wrong, so \"Ravi and I\" is wrong there too."]]},
+  {t:"<b>Its</b> means belonging to it. <b>It's</b> means it is",
+   ex:[["y","The company announced its new policy."],["y","It's raining, so the match is cancelled."],["n","The company announced it's policy."]]},
+  {t:"Use myself only to reflect back on I, never instead of I or me",
+   ex:[["y","I did it myself. / I hurt myself."],["y","Ravi and I will attend."],["n","Myself and Ravi will attend. / Please send it to myself."]]},
+  {t:"Say / tell / explain each take a different pattern",
+   ex:[["y","He told me the truth. / He said something to me. / She explained the process to me."],["n","He said me the truth. / She explained me the process."]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["Me and my friend went","My friend and I went"],
+  ["Please send it to myself","Please send it to me"],
+  ["I did it by my own","I did it on my own / by myself"],
+  ["He said me the answer","He told me the answer"],
+  ["She explained me the topic","She explained the topic to me"]
+ ]},
+ qs:[
+  {q:"Which sentence is correct?",o:["Me and my friend went to the meeting.","My friend and I went to the meeting.","Myself and my friend went to the meeting.","I and my friend went to the meeting."],a:1,
+   w:["Me cannot do the action. Remove the friend and you get \"Me went\", which is clearly wrong.",
+      "Correct. I is the subject, and politeness puts the other person first.",
+      "Myself only reflects back on I later in the sentence, as in \"I went myself\".",
+      "I is the right pronoun, but English puts the other person first: my friend and I."],
+   tip:"Drop the other person and listen to what is left."},
+  {q:"Please send the report to Ravi and ___.",o:["I","me","myself","mine"],a:1,
+   w:["Remove Ravi and you get \"send the report to I\", which is wrong.",
+      "Correct. After a preposition like to, use the object pronoun me.",
+      "Myself needs an earlier I in the same sentence to reflect back on.",
+      "Mine replaces a whole noun, as in \"That file is mine\"."],
+   tip:"To me, for me, with me, from me. Never \"to I\"."},
+  {q:"The company announced ___ new policy yesterday.",o:["it's","its","its'","their's"],a:1,
+   w:["It's is short for it is: \"The company announced it is new policy\" makes no sense.",
+      "Correct. Its shows possession, with no apostrophe.",
+      "Its' is not a word in English.",
+      "Their's is not a word either, and a single company takes its."],
+   tip:"Expand it to \"it is\". If the sentence breaks, you need its."},
+  {q:"I finished the whole report ___.",o:["by myself","by my own","on my own self","by me"],a:0,
+   w:["Correct. By myself and on my own both mean without help.",
+      "By my own is a very common slip. It is either by myself or on my own.",
+      "Own self is not used this way in standard English.",
+      "By me is used in passive sentences: \"The report was written by me.\""],
+   tip:"by myself = on my own. Never \"by my own\"."},
+  {q:"___ laptop is lying on the table?",o:["Whose","Who's","Whom","Which's"],a:0,
+   w:["Correct. Whose asks about ownership.",
+      "Who's means who is: \"Who is laptop\" makes no sense.",
+      "Whom is an object pronoun: \"To whom did you give it?\"",
+      "Which's is not a word."],
+   tip:"Whose = belonging to whom. Who's = who is."},
+  {q:"Which sentence is correct?",o:["He told to me the truth.","He told me the truth.","He said me the truth.","He told to me truth."],a:1,
+   w:["Tell is followed directly by the person, with no to.",
+      "Correct. Tell + person + thing.",
+      "Say is never followed directly by the person. Say something to someone.",
+      "Two problems: the extra to, and the missing the before truth."],
+   tip:"tell me, say to me, ask me."},
+  {q:"Which sentence sounds most natural?",o:["She explained me the process.","She explained to me the process.","She explained the process to me.","She explained about me the process."],a:2,
+   w:["Explain is never followed directly by the person.",
+      "Understandable, but the natural order puts the thing first.",
+      "Correct. Explain + the thing + to + the person.",
+      "About is not used with explain in this pattern."],
+   tip:"Explain the topic to me. Describe the place to me."},
+  {q:"Ravi is a colleague ___ I trust completely.",o:["whom","which","what","whose"],a:0,
+   w:["Correct. Whom refers to a person receiving the action. In everyday speech, who or that is also fine.",
+      "Which is used for things, not people.",
+      "What is never used to join a clause to a noun in this way.",
+      "Whose shows ownership: the colleague whose laptop I borrowed."],
+   tip:"People: who / whom / that. Things: which / that."},
+  {t:"fill",q:"Type the correct pronoun: \"Ravi and ___ are joining the call at four.\"",hint:"one word",
+   acc:["i"],a:"I",
+   w:"The two of you are doing the joining, so you need the subject pronoun I. Remove Ravi and \"me are joining\" is clearly wrong.",
+   tip:"Subject: I. Object: me."},
+  {t:"fill",q:"Type its or it's: \"The phone lost ___ charge within two hours.\"",hint:"its or it's",
+   acc:["its"],a:"its",
+   w:"The charge belongs to the phone, so you need the possessive its, with no apostrophe.",
+   tip:"If \"it is\" fits, write it's. Otherwise write its."}
+ ]
+},
+{
+ title:"Subject-Verb Agreement",
+ sub:"Making the verb match the person doing the action",
+ goal:"Never say \"he go\" or \"they was\" again.",
+ rules:[
+  {t:"In the present simple, he / she / it takes -s. Everything else does not",
+   ex:[["y","I work, you work, we work, they work"],["y","He works, she goes, it costs"],["n","He go to the gym. / She want a laptop."]]},
+  {t:"Find the real subject. Ignore the words between",
+   ex:[["y","The list of items is on the table. (the list is, not the items)"],["y","One of my friends lives in Chennai. (one lives)"],["n","One of my friends live in Chennai."]]},
+  {t:"Everyone, everybody, each, neither, either are singular",
+   ex:[["y","Everyone in the team is ready."],["y","Each of the students has a card."],["n","Everyone are ready."]]},
+  {t:"With <b>there is / there are</b>, look at what comes after",
+   ex:[["y","There is one problem. / There are many reasons."],["n","There is many reasons."]]},
+  {t:"Some nouns look plural but are singular",
+   ex:[["y","The news is shocking. Mathematics is easy for her. Physics was my subject."],["n","The news are shocking."]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["He don't know the answer","He doesn't know the answer"],
+  ["My parents is coming","My parents are coming"],
+  ["Everyone are waiting","Everyone is waiting"],
+  ["One of my friend live there","One of my friends lives there"],
+  ["There is many options","There are many options"]
+ ]},
+ qs:[
+  {q:"He ___ to the gym every morning before work.",o:["go","goes","going","is go"],a:1,
+   w:["Go is used with I, you, we and they, not with he.",
+      "Correct. He, she and it add -s in the present simple.",
+      "Going needs a helper verb: he is going.",
+      "Is go is not a possible form in English."],
+   tip:"He, she, it: add -s."},
+  {q:"One of my friends ___ in Chennai.",o:["live","lives","are living","have lived"],a:1,
+   w:["The subject is one, not friends. One is singular.",
+      "Correct. One of my friends lives there. The verb matches one.",
+      "Are matches a plural subject, but the subject here is one.",
+      "Have matches a plural subject, and this is a permanent fact, so the simple present fits better."],
+   tip:"One of + plural noun + singular verb."},
+  {q:"Everyone in the team ___ ready for the presentation.",o:["are","is","were","be"],a:1,
+   w:["Everyone feels like many people, but grammatically it is singular.",
+      "Correct. Everyone, everybody, someone and nobody all take a singular verb.",
+      "Were is plural and past. This sentence is present.",
+      "Be needs a helper: everyone should be ready."],
+   tip:"Everyone is. Everybody has. Nobody wants."},
+  {q:"The list of pending items ___ on your desk.",o:["are","is","were","have been"],a:1,
+   w:["Items is closest to the verb, but the subject is the list.",
+      "Correct. The subject is the list, which is singular.",
+      "Wrong number and wrong tense.",
+      "Plural verb for a singular subject."],
+   tip:"Cross out the of-phrase and the subject becomes clear."},
+  {q:"My parents ___ coming to Delhi next week.",o:["is","was","are","has"],a:2,
+   w:["Parents is plural, so is does not fit.",
+      "Was is singular and past.",
+      "Correct. Plural subject, plural verb.",
+      "Has is singular and does not form the continuous."],
+   tip:"Plural subject: are, were, have."},
+  {q:"Neither of the two answers ___ correct.",o:["are","is","were","have"],a:1,
+   w:["Neither means not one of them, so it is singular.",
+      "Correct. Neither and either take a singular verb.",
+      "Wrong number and wrong tense.",
+      "Have is plural."],
+   tip:"Neither is, either is, none of it is."},
+  {q:"There ___ many reasons for the delay.",o:["is","was","are","has"],a:2,
+   w:["Reasons is plural, so is does not agree.",
+      "Wrong number, and the sentence is about the present.",
+      "Correct. With there, the verb matches the noun that follows: there are many reasons.",
+      "Has cannot be used in this pattern."],
+   tip:"There is one file. There are two files."},
+  {q:"The news about the merger ___ shocking.",o:["are","were","is","have been"],a:2,
+   w:["News ends in -s but is uncountable and singular.",
+      "Were is plural.",
+      "Correct. The news is, mathematics is, physics is.",
+      "Have been is plural."],
+   tip:"News, mathematics, physics, economics: all singular."},
+  {t:"fill",q:"Type the correct form of the verb in brackets: \"She [want] a new laptop for her course.\"",hint:"one word",
+   acc:["wants"],a:"wants",
+   w:"She is third person singular in the present simple, so the verb takes -s: wants.",
+   tip:"I want, you want, but he / she / it wants."},
+  {t:"fill",q:"Type the correct form: \"Each of the students [have] an identity card.\"",hint:"one word",
+   acc:["has"],a:"has",
+   w:"The subject is each, which is singular, so the verb is has. The plural students is only part of the of-phrase.",
+   tip:"Each has. Every one has. All have."}
+ ]
+},
+{
+ title:"Present Tenses",
+ sub:"Simple, continuous and present perfect, and when each one is used",
+ goal:"Choose the right present tense instead of defaulting to the -ing form.",
+ rules:[
+  {t:"Present simple = habits, routines and permanent facts",
+   ex:[["y","I take the metro to work. / Water boils at 100 degrees."],["n","I am taking the metro daily."]]},
+  {t:"Present continuous = happening right now or around now",
+   ex:[["y","She is meeting a client at the moment."],["y","We are working on a new website this month."]]},
+  {t:"Some verbs are almost never used in the -ing form",
+   ex:[["y","know, understand, believe, want, need, like, love, mean, own, and have when it means possess"],["y","I have a question. / I understand the problem. / I want tea."],["n","I am having a doubt. / I am understanding. / I am wanting."]]},
+  {t:"Present perfect = started in the past and still true, or a finished action with no time given",
+   ex:[["y","I have worked here since 2019. / I have been working here since 2019."],["y","He has already finished his lunch."],["n","I have gone to Delhi yesterday. (a finished time needs the past simple: I went)"]]},
+  {t:"Questions and negatives in the present simple use do / does",
+   ex:[["y","Do you understand? / Does he live here? / She doesn't like spicy food."],["n","You understand? / He lives here? / She not like spicy food."]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["I am having a doubt","I have a question"],
+  ["I am not knowing the answer","I don't know the answer"],
+  ["I am working here since 2019","I have been working here since 2019"],
+  ["He is having two cars","He has two cars"],
+  ["What you are doing?","What are you doing?"]
+ ]},
+ qs:[
+  {q:"I ___ a question about this chapter.",o:["am having","have","is having","having"],a:1,
+   w:["Have meaning possess is not used in the -ing form. This is one of the most noticed errors.",
+      "Correct. I have a question. You can also say \"I have a doubt about\", but \"question\" is clearer.",
+      "Is does not go with I, and having is wrong here anyway.",
+      "Having alone has no helper verb."],
+   tip:"Am having is fine only for activities: having lunch, having a meeting."},
+  {q:"Water ___ at 100 degrees Celsius.",o:["is boiling","boils","boil","has boiled"],a:1,
+   w:["The continuous would mean it is boiling at this moment.",
+      "Correct. General truths and scientific facts take the present simple.",
+      "The subject water is singular, so the verb needs -s.",
+      "The present perfect suggests a completed event, not a permanent fact."],
+   tip:"Permanent truth = present simple."},
+  {q:"Please call back later. She ___ a client right now.",o:["meets","is meeting","meet","has met"],a:1,
+   w:["The present simple would describe a routine, not this moment.",
+      "Correct. Right now calls for the present continuous.",
+      "Wrong form for she, and wrong tense.",
+      "Has met means the meeting is already over."],
+   tip:"Right now, at the moment, currently = am / is / are + -ing."},
+  {q:"I ___ in this company since 2019.",o:["work","am working","have been working","worked"],a:2,
+   w:["The present simple cannot be used with since.",
+      "The present continuous describes now, not a stretch starting in the past.",
+      "Correct. Since 2019 means it started then and continues, so use the present perfect continuous. \"I have worked here since 2019\" is also correct.",
+      "The past simple would mean you no longer work there."],
+   tip:"since + a point in time, for + a length of time."},
+  {q:"He ___ his lunch already, so he is free now.",o:["has finished","have finished","is finishing","finish"],a:0,
+   w:["Correct. Already with a recent completed action takes the present perfect.",
+      "He takes has, not have.",
+      "Is finishing means he is still eating, which contradicts \"free now\".",
+      "The present simple would describe a habit."],
+   tip:"already, just, yet, ever, never: think present perfect."},
+  {q:"Sorry, I ___ the answer to that.",o:["am not knowing","don't know","not know","doesn't know"],a:1,
+   w:["Know is a state verb and is not used in the continuous.",
+      "Correct. Negatives in the present simple use don't or doesn't.",
+      "There is no helper verb, so the sentence is incomplete.",
+      "Doesn't goes with he, she or it, not with I."],
+   tip:"I don't, you don't, he doesn't."},
+  {q:"___ you understand the instructions?",o:["Are","Do","Does","Is"],a:1,
+   w:["Are needs an -ing form after it, and understand is a state verb.",
+      "Correct. Present simple questions with you use do.",
+      "Does is only for he, she and it.",
+      "Is does not go with you."],
+   tip:"Do I / you / we / they. Does he / she / it."},
+  {q:"They ___ in Pune for five years and are still there.",o:["are living","live","have been living","lived"],a:2,
+   w:["The present continuous cannot stretch back over five years.",
+      "The present simple with for five years does not show that the stay continues.",
+      "Correct. Present perfect continuous connects the past to now.",
+      "The past simple would mean they have already left."],
+   tip:"for + a period + still true = have been + -ing."},
+  {t:"fill",q:"Type the negative form: \"She [not / like] spicy food.\"",hint:"two words",
+   acc:["doesn't like","does not like","doesnt like"],a:"doesn't like",
+   w:"She is third person singular, so the negative helper is doesn't. Note that the main verb goes back to its plain form: doesn't like, not doesn't likes.",
+   tip:"doesn't + plain verb."},
+  {t:"fill",q:"Type the correct form: \"Listen! The baby [cry].\"",hint:"two words",
+   acc:["is crying"],a:"is crying",
+   w:"Listen tells you it is happening at this moment, so use the present continuous: is + crying.",
+   tip:"Right now = am / is / are + -ing."}
+ ]
+},
+{
+ title:"Past Tenses",
+ sub:"Talking about what happened, and the traps around did and have",
+ goal:"Say \"I didn't go\", not \"I didn't went\", every single time.",
+ rules:[
+  {t:"After did and didn't, the verb goes back to its plain form",
+   ex:[["y","I didn't go there. / Did you see the message?"],["n","I didn't went there. / Did you saw the message?"]]},
+  {t:"Past simple = a finished action at a finished time",
+   ex:[["y","I went to Delhi last week. / She submitted the report at 9 pm."],["n","I have gone to Delhi last week."]]},
+  {t:"Present perfect = no time mentioned, and the result still matters",
+   ex:[["y","I have lost my keys, so I can't get in."],["y","Have you ever visited Goa?"]]},
+  {t:"Past continuous sets the background; the past simple interrupts it",
+   ex:[["y","While I was cooking, the phone rang."],["n","While I cooked, the phone was ringing."]]},
+  {t:"Past perfect shows which of two past events happened first",
+   ex:[["y","By the time we reached the station, the train had left."],["n","By the time we reached, the train has left."]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["I didn't went to office","I didn't go to the office"],
+  ["Yesterday I have met him","Yesterday I met him"],
+  ["He brang the file","He brought the file"],
+  ["Did you completed the task?","Did you complete the task?"],
+  ["I am here since morning","I have been here since morning"]
+ ]},
+ qs:[
+  {q:"I ___ to Delhi last week for a conference.",o:["have gone","went","had went","go"],a:1,
+   w:["Last week is a finished time, and the present perfect cannot be used with a finished time.",
+      "Correct. A finished action at a stated past time takes the past simple.",
+      "Had went is never correct. The past participle of go is gone: had gone.",
+      "Go is present tense."],
+   tip:"yesterday, last week, in 2019, ago: use the past simple."},
+  {q:"He didn't ___ the message I sent last night.",o:["saw","seen","see","sees"],a:2,
+   w:["Didn't already carries the past, so the main verb must be plain.",
+      "Seen needs have or had in front of it: had seen.",
+      "Correct. didn't + see.",
+      "The -s form is present tense."],
+   tip:"did / didn't + plain verb. Always."},
+  {q:"She ___ the report at 9 pm yesterday.",o:["has submitted","submitted","submit","was submit"],a:1,
+   w:["A specific past time blocks the present perfect.",
+      "Correct. Finished action, stated time, past simple.",
+      "Submit is the plain present form.",
+      "Was submit is not a valid form."],
+   tip:"Time stated = past simple."},
+  {q:"While I ___ dinner, the courier arrived.",o:["cooked","was cooking","have cooked","cook"],a:1,
+   w:["The past simple loses the sense of an action already in progress.",
+      "Correct. The past continuous sets the longer background action that was interrupted.",
+      "The present perfect does not fit a past narrative.",
+      "Present tense in a past sentence."],
+   tip:"While + was / were + -ing, then the past simple interrupts."},
+  {q:"I ___ my keys. I still can't find them.",o:["lost","have lost","was losing","had lost"],a:1,
+   w:["Possible in conversation, but the present perfect shows better that the result still matters.",
+      "Correct. No time is stated and the effect continues right now.",
+      "Losing is not an action that stretches over time in this way.",
+      "The past perfect needs a second, later past event to sit against."],
+   tip:"Result still matters now = present perfect."},
+  {q:"By the time we reached the station, the train ___.",o:["left","has left","had left","was leaving"],a:2,
+   w:["Both events sound simultaneous, which is not what you mean.",
+      "The present perfect cannot be mixed into a past narrative like this.",
+      "Correct. The train left first, so it takes the past perfect: had left.",
+      "This would mean it was in the middle of leaving as you arrived, which is a different meaning."],
+   tip:"Earlier of two past events = had + past participle."},
+  {q:"What is the past tense of bring?",o:["brang","brought","bringed","broughted"],a:1,
+   w:["Brang is not a word, though it sounds like sang and rang.",
+      "Correct. bring &rarr; brought &rarr; brought.",
+      "Bring is irregular, so -ed does not apply.",
+      "Brought is already the past form."],
+   tip:"buy &rarr; bought, teach &rarr; taught, catch &rarr; caught, think &rarr; thought."},
+  {q:"Which sentence is correct?",o:["I didn't went there.","I didn't go there.","I not went there.","I don't went there."],a:1,
+   w:["Two past markers in one verb phrase.",
+      "Correct. didn't carries the past, go stays plain.",
+      "A negative needs a helper verb.",
+      "Don't is present, went is past, so the sentence contradicts itself."],
+   tip:"One tense marker per verb phrase."},
+  {t:"fill",q:"Type the past form: \"He [buy] a new bike last month.\"",hint:"one word",
+   acc:["bought"],a:"bought",
+   w:"Buy is irregular: buy &rarr; bought. Last month is a finished time, so the past simple is right.",
+   tip:"buy &rarr; bought, bring &rarr; brought, think &rarr; thought."},
+  {t:"fill",q:"Type the negative past form: \"They [not / come] to the party yesterday.\"",hint:"two words",
+   acc:["didn't come","did not come","didnt come"],a:"didn't come",
+   w:"Didn't carries the past tense, so the main verb stays in its plain form: didn't come, never didn't came.",
+   tip:"didn't + plain verb."}
+ ]
+},
+{
+ title:"Future and Modal Verbs",
+ sub:"will, going to, can, could, should, must and the politeness they carry",
+ goal:"Talk about plans and make requests without sounding stiff or rude.",
+ rules:[
+  {t:"<b>Going to</b> = already decided or clearly predictable. <b>Will</b> = decided at this moment",
+   ex:[["y","Look at those clouds. It is going to rain."],["y","The phone is ringing. I will answer it."],["n","Look at those clouds. It will rain in a minute."]]},
+  {t:"The present continuous works for fixed arrangements",
+   ex:[["y","She is leaving for Mumbai tomorrow. The ticket is booked."],["y","We are meeting the client on Friday at 11."]]},
+  {t:"Modals never take -s, and the verb after them stays plain",
+   ex:[["y","He can swim. / She should rest. / It must be true."],["n","He cans swim. / She should to rest. / He must goes."]]},
+  {t:"Strength of the modal changes the meaning",
+   ex:[["y","must = no choice (You must wear a helmet.)"],["y","should = advice (You should rest.)"],["y","might / may = not sure (He might come.)"],["y","can / could = ability or permission (I could swim at five.)"]]},
+  {t:"Could and would sound more polite than can and will",
+   ex:[["y","Could you help me with this file, please?"],["y","Would you mind sending it again?"],["n","Kindly do the needful. &rarr; Please make the changes and send it back."]]}
+ ],
+ table:{head:["Often heard","Clearer"],rows:[
+  ["Kindly do the needful","Please make the changes and send it back"],
+  ["I will be coming tomorrow","I am coming tomorrow"],
+  ["Please revert at the earliest","Please reply by Friday"],
+  ["He can be able to do it","He can do it / He will be able to do it"],
+  ["Shall I close the door? (formal)","Should I close the door? / Shall I close the door?"]
+ ]},
+ qs:[
+  {q:"Look at those dark clouds. It ___ rain.",o:["will","is going to","shall","would"],a:1,
+   w:["Will is used for a decision made as you speak, not for evidence you can see.",
+      "Correct. You can see proof right now, so use going to.",
+      "Shall is rare in modern English and is not used for predictions.",
+      "Would is for imagined or past-future situations."],
+   tip:"Evidence in front of you = going to."},
+  {q:"The phone is ringing. Don't get up, I ___ answer it.",o:["will","am going to","would","shall be"],a:0,
+   w:["Correct. You decided this instant, so use will.",
+      "Going to suggests you planned it earlier, which is not the case here.",
+      "Would does not express an immediate decision.",
+      "Shall be needs an -ing form and sounds unnatural here."],
+   tip:"Decided right now = will."},
+  {q:"You ___ wear a helmet on a two-wheeler. It is the law.",o:["can","may","must","could"],a:2,
+   w:["Can means you are able to or allowed to, not that you have to.",
+      "May gives permission, which is weaker than a legal requirement.",
+      "Correct. Must expresses obligation with no choice.",
+      "Could is weaker still and suggests possibility."],
+   tip:"must = obligation. should = advice. can = ability or permission."},
+  {q:"___ you please help me with this file?",o:["Could","Must","Shall","Will you must"],a:0,
+   w:["Correct. Could is the standard polite request form.",
+      "Must would be an order, not a request.",
+      "Shall you is not used in English.",
+      "Two modals cannot sit together."],
+   tip:"Could you / Would you mind + -ing are the polite forms."},
+  {q:"I ___ swim quite well when I was five years old.",o:["can","could","will","may"],a:1,
+   w:["Can is present tense, but the sentence is about the past.",
+      "Correct. Could is the past form of can for ability.",
+      "Will points to the future.",
+      "May expresses possibility or permission, not past ability."],
+   tip:"can &rarr; could for past ability."},
+  {q:"You look exhausted. You ___ take some rest.",o:["should","must not","can't","would"],a:0,
+   w:["Correct. Should gives advice, which is what a friendly suggestion needs.",
+      "Must not forbids something, which is the opposite of what you mean.",
+      "Can't says it is impossible.",
+      "Would does not give advice on its own."],
+   tip:"Advice = should or ought to."},
+  {q:"He ___ come tomorrow, but he has not confirmed yet.",o:["will","must","might","shall"],a:2,
+   w:["Will sounds certain, which contradicts \"not confirmed\".",
+      "Must expresses near certainty or obligation.",
+      "Correct. Might and may show that something is possible but unsure.",
+      "Shall is not used this way in modern English."],
+   tip:"Not sure = might, may, could."},
+  {q:"Which line is clearest in a work email?",o:["Kindly do the needful.","Please do the needful urgently.","Please make the two changes and send it back by Friday.","Do the needful at the earliest."],a:2,
+   w:["The reader does not know what \"the needful\" is or when it is due.",
+      "Adding urgently still does not say what to do.",
+      "Correct. It names the action and the deadline, so nothing is left to guess.",
+      "Same problem, and \"at the earliest\" is not a real deadline."],
+   tip:"Say the action and the date. Politeness comes from please, not from long phrases."},
+  {t:"fill",q:"Type will or won't: \"Don't worry, I ___ forget your birthday.\"",hint:"one word",
+   acc:["won't","wont","will not"],a:"won't",
+   w:"The sentence is a reassurance, so it needs the negative future: won't, short for will not.",
+   tip:"will not = won't."},
+  {t:"fill",q:"Type the two-word form: \"She [leave] for Mumbai tomorrow morning; the ticket is already booked.\"",hint:"two words",
+   acc:["is leaving"],a:"is leaving",
+   w:"A fixed arrangement with a booked ticket takes the present continuous: is leaving. \"Will leave\" would sound like a decision made just now.",
+   tip:"Fixed plan = am / is / are + -ing."}
+ ]
+},
+{
+ title:"Prepositions",
+ sub:"in, on, at, to, for and the verbs that need no preposition at all",
+ goal:"Fix the small words that quietly mark a sentence as wrong.",
+ rules:[
+  {t:"Time: <b>at</b> a clock time, <b>on</b> a day or date, <b>in</b> a month, year or long period",
+   ex:[["y","at 10 am, at night / on Monday, on 5 June / in July, in 2026, in the morning"],["n","in Monday, on July, at the morning"]]},
+  {t:"<b>Since</b> a point in time, <b>for</b> a length of time",
+   ex:[["y","since 2015, since Monday, since morning"],["y","for two hours, for three years"],["n","I have been waiting since two hours."]]},
+  {t:"Some verbs take no preposition at all",
+   ex:[["y","discuss the budget, request a copy, answer the question, reach the office, marry her"],["n","discuss about the budget, request for a copy, answer to the question, reach at the office"]]},
+  {t:"Fixed pairs you simply learn",
+   ex:[["y","good at, interested in, depend on, listen to, married to, congratulate on, apologise for"],["n","good in maths, married with a doctor, congratulate for"]]},
+  {t:"Reply, not revert",
+   ex:[["y","Please reply to my email. / I will get back to you."],["n","Please revert back to me. (revert means go back to an earlier state)"]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["Let's discuss about the plan","Let's discuss the plan"],
+  ["I will reach at office by 9","I will reach the office by 9"],
+  ["She is married with a doctor","She is married to a doctor"],
+  ["I am waiting since two hours","I have been waiting for two hours"],
+  ["He is good in mathematics","He is good at mathematics"]
+ ]},
+ qs:[
+  {q:"Let's ___ the budget in tomorrow's meeting.",o:["discuss about","discuss on","discuss","discuss over"],a:2,
+   w:["Discuss already contains the sense of about, so the extra word is wrong.",
+      "On is used with talk, not discuss: a talk on safety.",
+      "Correct. Discuss + the topic, with no preposition.",
+      "Over is used casually with talk or chat, not with discuss."],
+   tip:"discuss the plan, but talk about the plan."},
+  {q:"Which sentence is correct?",o:["I will reach at office by 9.","I will reach the office by 9.","I will reach to office by 9.","I will reach in office by 9."],a:1,
+   w:["Reach takes the place directly, with no at.",
+      "Correct. Reach + the place. \"I will get to the office by 9\" is equally natural.",
+      "Reach to is not used with places.",
+      "In is wrong after reach."],
+   tip:"reach the airport, but arrive at the airport."},
+  {q:"She is married ___ a doctor from Kochi.",o:["with","to","by","for"],a:1,
+   w:["With is a very common slip here, but English uses to.",
+      "Correct. Married to someone.",
+      "By would name who performed the wedding.",
+      "For does not fit this verb."],
+   tip:"married to, engaged to, related to."},
+  {q:"The review meeting is ___ Monday ___ 10 am.",o:["on / at","in / on","at / on","on / in"],a:0,
+   w:["Correct. Days take on, clock times take at.",
+      "In is for months and years, on is for days.",
+      "The two are swapped.",
+      "In is not used for clock times."],
+   tip:"at 10 am, on Monday, in June."},
+  {q:"I have been waiting ___ two hours.",o:["since","from","for","by"],a:2,
+   w:["Since needs a starting point: since 3 pm, since morning.",
+      "From needs a matching to: from 3 pm to 5 pm.",
+      "Correct. For + a length of time.",
+      "By means not later than a deadline."],
+   tip:"since a point, for a period."},
+  {q:"He is very good ___ mathematics.",o:["in","at","with","on"],a:1,
+   w:["Good in is a common slip. English uses good at for skills.",
+      "Correct. Good at a subject or a skill.",
+      "Good with is used for people or tools: good with children, good with numbers in a loose sense.",
+      "On does not follow good."],
+   tip:"good at maths, bad at cricket, interested in history."},
+  {q:"Which sentence is best in a work email?",o:["Please revert back to me.","Please reply to my email by Friday.","Please revert my mail.","Kindly revert back at the earliest."],a:1,
+   w:["Revert means to go back to a former state, and back is redundant.",
+      "Correct. Reply is the right verb, and Friday is a real deadline.",
+      "Revert is not a synonym for reply.",
+      "Same misuse, plus a vague deadline."],
+   tip:"reply to an email, respond to a message, get back to a person."},
+  {q:"I congratulated him ___ his promotion.",o:["for","on","about","with"],a:1,
+   w:["For follows thank and apologise, not congratulate.",
+      "Correct. Congratulate someone on something.",
+      "About follows talk and worry.",
+      "With does not fit here."],
+   tip:"congratulate on, thank for, apologise for."},
+  {t:"fill",q:"Type the missing preposition: \"I have known her ___ 2015.\"",hint:"one word",
+   acc:["since"],a:"since",
+   w:"2015 is a starting point in time, not a length, so it takes since. A length would take for: for eleven years.",
+   tip:"since a point, for a period."},
+  {t:"fill",q:"Type the missing preposition: \"The keys are ___ the table, next to the lamp.\"",hint:"one word",
+   acc:["on"],a:"on",
+   w:"On is used for a surface. In would mean inside the table, and at would point to the table as a location rather than a surface.",
+   tip:"on a surface, in a container, at a point."}
+ ]
+},
+{
+ title:"Adjectives, Adverbs and Comparison",
+ sub:"Describing things and comparing them without doubling up",
+ goal:"Say better, not more better, and well, not good.",
+ rules:[
+  {t:"Short adjectives add -er and -est. Longer ones take more and most",
+   ex:[["y","hot &rarr; hotter &rarr; hottest / easy &rarr; easier &rarr; easiest"],["y","crowded &rarr; more crowded &rarr; most crowded"],["n","more hotter, most easiest"]]},
+  {t:"Never use two comparison words together",
+   ex:[["y","This laptop is better than mine."],["n","This laptop is more better than mine."]]},
+  {t:"Adjectives describe things, adverbs describe actions",
+   ex:[["y","She is a careful driver. / She drives carefully."],["y","Her English is good. / She speaks English well."],["n","She speaks English good."]]},
+  {t:"-ing describes the thing, -ed describes the person feeling it",
+   ex:[["y","The movie was boring, so I was bored."],["n","The movie was bored. / I am boring by this class."]]},
+  {t:"Too means more than is acceptable. Very just adds strength",
+   ex:[["y","I was too tired to cook. (so I did not cook)"],["y","I was very tired, but I cooked anyway."],["n","I was very much tired."]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["This is more better","This is better"],
+  ["She speaks English very good","She speaks English very well"],
+  ["I am very much happy","I am very happy"],
+  ["He is the most tallest","He is the tallest"],
+  ["The class was very much boring","The class was very boring"]
+ ]},
+ qs:[
+  {q:"This laptop is ___ than the one I had before.",o:["more better","better","more good","gooder"],a:1,
+   w:["Better is already a comparative, so more is one word too many.",
+      "Correct. good &rarr; better &rarr; best.",
+      "Good is irregular, so more good is never used.",
+      "Gooder is not a word."],
+   tip:"good, better, best. bad, worse, worst."},
+  {q:"She speaks English very ___.",o:["good","well","nicely good","fluent"],a:1,
+   w:["Good is an adjective, but here you are describing the action of speaking.",
+      "Correct. Well is the adverb that goes with speaks.",
+      "Two describing words stacked together do not work.",
+      "Fluent is an adjective. The adverb would be fluently."],
+   tip:"Her English is good. She speaks English well."},
+  {q:"He is the ___ player in the team.",o:["most best","better","best","more best"],a:2,
+   w:["Best is already the superlative.",
+      "Better compares two things, not one against a whole group.",
+      "Correct. The + best when picking one out of a group.",
+      "Two comparison words again."],
+   tip:"Two things: better. Three or more: the best."},
+  {q:"This road is ___ crowded than the one behind the market.",o:["more","most","very","much"],a:0,
+   w:["Correct. Crowded is a longer adjective, so it takes more + adjective + than.",
+      "Most makes a superlative, which cannot be followed by than.",
+      "Very does not compare two things.",
+      "Much can strengthen a comparison but cannot replace more: much more crowded."],
+   tip:"more + long adjective + than."},
+  {q:"I was ___ tired to cook, so I ordered food.",o:["very","too","so much","enough"],a:1,
+   w:["Very would mean tired but still able to cook, which contradicts the result.",
+      "Correct. Too + adjective + to + verb means the tiredness stopped you.",
+      "So much is not used before an adjective this way.",
+      "Enough comes after the adjective: tired enough."],
+   tip:"too tired to cook = you did not cook."},
+  {q:"That three-hour lecture was really ___.",o:["boring","bored","bore","boredom"],a:0,
+   w:["Correct. The lecture causes the feeling, so it takes -ing.",
+      "Bored describes the person who feels it: I was bored.",
+      "Bore is a verb or a noun, not the describing word needed here.",
+      "Boredom is a noun."],
+   tip:"The class is boring. The student is bored."},
+  {q:"Which word order is correct?",o:["a red big car","a big red car","a car big red","big a red car"],a:1,
+   w:["Size comes before colour in English.",
+      "Correct. Opinion, size, age, shape, colour, origin, material.",
+      "Adjectives go before the noun, not after it.",
+      "The article always comes first."],
+   tip:"A beautiful small old round brown wooden table."},
+  {q:"He drives ___ on the highway.",o:["careful","carefully","with care fully","carefull"],a:1,
+   w:["Careful is an adjective and cannot describe the verb drives.",
+      "Correct. Add -ly to make the adverb.",
+      "This mixes two correct forms into one wrong one.",
+      "The spelling is wrong: careful has one l."],
+   tip:"He is careful. He drives carefully."},
+  {t:"fill",q:"Type the comparative form: \"Today is [hot] than yesterday.\"",hint:"one word",
+   acc:["hotter"],a:"hotter",
+   w:"Short adjectives ending in a single vowel plus consonant double the last letter and add -er: hot &rarr; hotter, big &rarr; bigger, thin &rarr; thinner.",
+   tip:"hot &rarr; hotter, big &rarr; bigger."},
+  {t:"fill",q:"Type the adverb form: \"She sings [beautiful].\"",hint:"one word",
+   acc:["beautifully"],a:"beautifully",
+   w:"Sings is an action, so it needs an adverb. Adjectives ending in -ful add -ly: beautiful &rarr; beautifully.",
+   tip:"quick &rarr; quickly, careful &rarr; carefully, easy &rarr; easily."}
+ ]
+},
+{
+ title:"Questions and Negatives",
+ sub:"Word order in questions, do-support, and short question tags",
+ goal:"Ask questions that sound natural instead of translated.",
+ rules:[
+  {t:"In a direct question, the helper verb comes before the subject",
+   ex:[["y","What are you doing? / Where is he going? / Why did she leave?"],["n","What you are doing? / Where he is going? / Why she left?"]]},
+  {t:"If there is no helper verb, use do, does or did",
+   ex:[["y","Do you understand? / Does he live here? / Did they call you?"],["n","You understand? / He lives here? / They called you?"]]},
+  {t:"After do, does or did, the main verb stays plain",
+   ex:[["y","Did you complete the task? / He doesn't know."],["n","Did you completed the task? / He doesn't knows."]]},
+  {t:"In an indirect question, the normal order returns",
+   ex:[["y","Can you tell me where the station is?"],["n","Can you tell me where is the station?"]]},
+  {t:"A question tag matches the verb of the sentence",
+   ex:[["y","You are coming, aren't you? / She works here, doesn't she?"],["n","You are coming, isn't it? / She works here, no?"]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["What you are doing?","What are you doing?"],
+  ["Why you didn't come?","Why didn't you come?"],
+  ["Did you went there?","Did you go there?"],
+  ["You are free, isn't it?","You are free, aren't you?"],
+  ["Tell me where is the file","Tell me where the file is"]
+ ]},
+ qs:[
+  {q:"Which question is correct?",o:["What you are doing?","What are you doing?","What you doing?","What do you doing?"],a:1,
+   w:["The helper are must come before you in a direct question.",
+      "Correct. Question word, helper verb, subject, main verb.",
+      "The helper verb are is missing altogether.",
+      "Do and doing cannot be combined this way."],
+   tip:"Question word + helper + subject + verb."},
+  {q:"___ he live in Bengaluru or in Mysuru?",o:["Do","Does","Is","Has"],a:1,
+   w:["Do goes with I, you, we and they.",
+      "Correct. He, she and it take does, and the main verb stays plain: does he live.",
+      "Is would need an -ing form: is he living.",
+      "Has would need a past participle: has he lived."],
+   tip:"Does + he / she / it + plain verb."},
+  {q:"Why ___ you call me yesterday?",o:["didn't","don't","haven't","not"],a:0,
+   w:["Correct. Yesterday is past, so the negative helper is didn't, and it comes before you.",
+      "Don't is present tense.",
+      "Haven't would need called, and it does not fit a stated past time.",
+      "Not cannot stand alone as a helper verb."],
+   tip:"Why didn't you..., not Why you didn't..."},
+  {q:"Can you tell me where ___?",o:["is the station","the station is","is station","does the station is"],a:1,
+   w:["This is an indirect question, so the question order is dropped.",
+      "Correct. After tell me where, use the normal subject-verb order.",
+      "The article is missing, and the order is wrong.",
+      "Two helper verbs cannot appear together."],
+   tip:"Direct: Where is it? Indirect: Tell me where it is."},
+  {q:"You are joining us for lunch, ___?",o:["isn't it","aren't you","no","is it"],a:1,
+   w:["Isn't it is a very common tag in Indian English, but it does not match the subject you.",
+      "Correct. The tag mirrors the verb and subject: are you &rarr; aren't you.",
+      "A bare no is not a question tag in English.",
+      "Is it does not match are you."],
+   tip:"Positive sentence takes a negative tag: You are..., aren't you?"},
+  {q:"I don't have ___ money with me right now.",o:["some","any","no any","none"],a:1,
+   w:["Some is generally used in positive sentences and in offers.",
+      "Correct. Any is the usual choice after a negative.",
+      "Two negatives cancel each other out.",
+      "None replaces the noun: I have none."],
+   tip:"I have some money. I don't have any money."},
+  {q:"___ many people came to the event?",o:["How","What","Which","How much"],a:0,
+   w:["Correct. How many asks about a countable number.",
+      "What does not combine with many this way.",
+      "Which asks you to choose from a known set.",
+      "How much is for uncountable things: how much water."],
+   tip:"How many people, how much water."},
+  {q:"Which sentence is correct?",o:["He didn't did anything wrong.","He didn't do anything wrong.","He did not did anything wrong.","He not did anything wrong."],a:1,
+   w:["Didn't already carries the past, so did cannot repeat it.",
+      "Correct. didn't + plain verb do.",
+      "Same doubling problem, just written in full.",
+      "A negative sentence needs a helper verb before not."],
+   tip:"didn't + plain verb, every time."},
+  {t:"fill",q:"Type the missing question word: \"___ time does the shop open?\"",hint:"one word",
+   acc:["what"],a:"What",
+   w:"What time is the standard way to ask about a clock time. When is also possible on its own, but not before the word time.",
+   tip:"What time, what kind, what colour."},
+  {t:"fill",q:"Type the question tag: \"She works here, ___ she?\"",hint:"one word",
+   acc:["doesn't","does not","doesnt"],a:"doesn't",
+   w:"The sentence is positive and uses the present simple with she, so the tag is the negative helper doesn't.",
+   tip:"Positive sentence, negative tag, matching helper verb."}
+ ]
+},
+{
+ title:"Building Clear Sentences",
+ sub:"Joining ideas, placing words correctly, and punctuating cleanly",
+ goal:"Put whole sentences together that are correct and easy to follow.",
+ rules:[
+  {t:"Use one joining word per pair of ideas, not two",
+   ex:[["y","Although it was raining, we went out."],["y","It was raining, but we went out."],["n","Although it was raining, but we went out."]]},
+  {t:"<b>Because</b> is followed by a clause, <b>because of</b> by a noun",
+   ex:[["y","He didn't come because he was unwell."],["y","The match was cancelled because of the rain."],["n","He didn't come because of he was unwell."]]},
+  {t:"Two complete sentences cannot be joined by a comma alone",
+   ex:[["y","I like tea, but I don't like coffee."],["y","I like tea. I don't like coffee."],["n","I like tea, I don't like coffee."]]},
+  {t:"Place <b>only</b> right in front of what it limits",
+   ex:[["y","I want only two minutes. (not more than two)"],["y","Only I attended the meeting. (nobody else did)"],["n","I only want two minutes of your time in the meeting. (loose in writing)"]]},
+  {t:"Start with a proper subject, not a floating phrase",
+   ex:[["y","As it was Sunday, the office was closed."],["n","Being a Sunday, the office was closed."]]}
+ ],
+ table:{head:["Often heard","Correct"],rows:[
+  ["Although he tried, but he failed","Although he tried, he failed"],
+  ["Because of he was late, we started","Because he was late, we started"],
+  ["I am having 5 years experience","I have five years of experience"],
+  ["Being a holiday, we stayed home","As it was a holiday, we stayed home"],
+  ["He is having good knowledge in Excel","He has good knowledge of Excel"]
+ ]},
+ qs:[
+  {q:"Although it was raining heavily, ___",o:["but we went out.","we went out.","so we went out.","and we went out."],a:1,
+   w:["Although and but do the same job, so using both is one too many.",
+      "Correct. Although already signals the contrast, so the second half stands plain.",
+      "So shows a result, which contradicts although.",
+      "And simply adds, which loses the contrast."],
+   tip:"Although X, Y. Or: X, but Y. Never both."},
+  {q:"I was completely exhausted, ___ I finished the report anyway.",o:["but","so","because","and then"],a:0,
+   w:["Correct. But marks the contrast between being tired and finishing.",
+      "So would mean tiredness caused you to finish, which makes no sense.",
+      "Because would reverse the logic.",
+      "And then just puts events in order and loses the contrast."],
+   tip:"Contrast: but, however, although."},
+  {q:"He didn't attend the session ___ he was unwell.",o:["because","because of","due to","so"],a:0,
+   w:["Correct. Because is followed by a full clause with a subject and a verb.",
+      "Because of must be followed by a noun: because of illness.",
+      "Due to also needs a noun and normally follows a form of be.",
+      "So introduces a result, not a reason."],
+   tip:"because + he was unwell. because of + his illness."},
+  {q:"Which sentence is punctuated correctly?",o:["I like tea, I don't like coffee.","I like tea but I don't like coffee.","I like tea I don't like coffee.","I like tea, but, I don't like coffee."],a:1,
+   w:["A comma alone cannot hold two complete sentences together.",
+      "Correct. But joins the two ideas properly. Adding a comma before but is also acceptable.",
+      "Two sentences run into each other with nothing between them.",
+      "The comma after but breaks the flow."],
+   tip:"Two full sentences need a joining word or a full stop."},
+  {q:"___ finishing the report, she went home.",o:["After","Afterwards","Later","Then"],a:0,
+   w:["Correct. After can be followed directly by an -ing form.",
+      "Afterwards cannot take an -ing form after it.",
+      "Later works the same way as afterwards and cannot introduce this phrase.",
+      "Then links two clauses, not a clause and an -ing phrase."],
+   tip:"After finishing / before leaving / on arriving."},
+  {q:"Which sentence states most precisely that you need two minutes and no more?",o:["I only want two minutes.","Only I want two minutes.","I want only two minutes.","I want two only minutes."],a:2,
+   w:["Common in speech, but in writing it can read as though wanting is the only thing you do.",
+      "This means nobody else wants them.",
+      "Correct. Only sits right in front of what it limits: two minutes.",
+      "Only cannot be dropped between a number and its noun."],
+   tip:"Put only immediately before the word it limits."},
+  {q:"The report, ___ was submitted late, had several errors.",o:["which","who","what","that"],a:0,
+   w:["Correct. Extra information set off by commas takes which.",
+      "Who is for people.",
+      "What cannot join a clause to a noun.",
+      "That is used without commas, for information that identifies which report."],
+   tip:"Commas around the clause: use which. No commas: use that."},
+  {q:"Which sentence is correct?",o:["Being a Sunday, the office was closed.","It being Sunday, office was closed.","As it was Sunday, the office was closed.","Sunday being holiday, office closed."],a:2,
+   w:["The opening phrase has no subject to attach to, so it dangles.",
+      "Very formal and stiff, and the article before office is missing.",
+      "Correct. A full clause with a subject and a verb, then the main clause.",
+      "Several missing words make it read like a telegram."],
+   tip:"Start with As / Since / Because + subject + verb."},
+  {t:"fill",q:"Type the joining word: \"He studied very hard, ___ he passed the exam easily.\"",hint:"one word",
+   acc:["so"],a:"so",
+   w:"The second half is the result of the first, so it takes so. But would show contrast, and because would reverse the cause and effect.",
+   tip:"Result: so. Reason: because. Contrast: but."},
+  {t:"fill",q:"Type Although or But at the start: \"___ it was expensive, I bought it.\"",hint:"one word",
+   acc:["although","though","even though"],a:"Although",
+   w:"A sentence cannot start with But and then join two clauses this way. Although opens the contrast, and the second half stands on its own with no but.",
+   tip:"Although X, Y. Never Although X, but Y."}
+ ]
+}
+];
+
+/* ---------- state (kept in memory only, nothing is saved anywhere) ---------- */
+var state = { view:"home", mod:0, qi:0, picked:null, checked:false, results:[] };
+var progress = {};           // moduleIndex -> {score:n, attempts:n}
+var app = document.getElementById("app");
+
+var LETTERS = ["A","B","C","D"];
+
+function esc(s){ return String(s); }
+
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/[‘’ʼ]/g,"'")
+    .replace(/[.!?]+$/,"")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function isFill(q){ return q.t === "fill"; }
+
+function topProgress(){
+  var done = 0, total = MODULES.length;
+  for (var k in progress){ if (progress[k] && progress[k].score >= 8) done++; }
+  document.getElementById("progBar").style.width = (done/total*100) + "%";
+  document.getElementById("progLabel").textContent = done + " of " + total + " modules mastered";
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  var h = '<h1>Learn to build correct English sentences</h1>' +
+    '<p class="lede">Ten short modules, each with a one-page lesson and a ten-question test. ' +
+    'Every answer comes with an explanation: why the right one is right, and why the one you picked is not. ' +
+    'Score 8 or more and the module counts as mastered.</p>' +
+    '<div class="grid">';
+  for (var i=0;i<MODULES.length;i++){
+    var m = MODULES[i], p = progress[i];
+    var pill = '<span class="pill todo">Not attempted</span>';
+    if (p){
+      pill = p.score >= 8
+        ? '<span class="pill done">Mastered &middot; ' + p.score + '/10</span>'
+        : '<span class="pill part">Best ' + p.score + '/10 &middot; try again</span>';
+    }
+    h += '<button class="card" onclick="openModule(' + i + ')">' +
+         '<div class="num">Module ' + (i+1) + '</div>' +
+         '<div class="ttl">' + m.title + '</div>' +
+         '<div class="sub">' + m.sub + '</div>' + pill + '</button>';
+  }
+  h += '</div>';
+  var attempted = Object.keys(progress).length;
+  if (attempted === MODULES.length){
+    var tot = 0; for (var k in progress) tot += progress[k].score;
+    h += '<div class="panel pad" style="margin-top:26px"><h3 style="margin-top:0">All ten tests attempted</h3>' +
+         '<p style="margin:0;color:var(--muted)">Your best scores add up to ' + tot + ' out of 100. ' +
+         'Redo any module marked in orange until it turns green.</p></div>';
+  }
+  app.innerHTML = h;
+  topProgress();
+}
+
+/* ---------- module lesson ---------- */
+function openModule(i){
+  state.view = "module"; state.mod = i;
+  var m = MODULES[i];
+  var h = '<button class="back" onclick="goHome()">&larr; All modules</button>' +
+    '<h1>' + (i+1) + '. ' + m.title + '</h1>' +
+    '<p class="lede">' + m.goal + '</p>' +
+    '<div class="panel">';
+  for (var r=0;r<m.rules.length;r++){
+    var ru = m.rules[r];
+    h += '<div class="rule"><span class="rt">' + ru.t + '</span>';
+    for (var e=0;e<ru.ex.length;e++){
+      h += '<div class="ex ' + ru.ex[e][0] + '">' + ru.ex[e][1] + '</div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+
+  h += '<h2>Quick fix list</h2><div class="panel pad"><div class="tablewrap"><table><thead><tr><th>' +
+       m.table.head[0] + '</th><th>' + m.table.head[1] + '</th></tr></thead><tbody>';
+  for (var t=0;t<m.table.rows.length;t++){
+    h += '<tr><td class="x">' + m.table.rows[t][0] + '</td><td class="v">' + m.table.rows[t][1] + '</td></tr>';
+  }
+  h += '</tbody></table></div></div>';
+
+  var p = progress[i];
+  h += '<div class="row"><button class="btn" onclick="startTest(' + i + ')">' +
+       (p ? 'Take the test again' : 'Start the 10-question test') + '</button>';
+  if (p) h += '<span style="color:var(--muted);font-size:15px">Your best so far: ' + p.score + '/10</span>';
+  h += '</div>';
+  app.innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+function goHome(){ state.view = "home"; renderHome(); window.scrollTo(0,0); }
+
+/* ---------- test ---------- */
+function startTest(i){
+  state.view="quiz"; state.mod=i; state.qi=0; state.picked=null; state.checked=false; state.results=[];
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+
+function renderQuestion(){
+  var m = MODULES[state.mod], q = m.qs[state.qi];
+  var h = '<button class="back" onclick="openModule(' + state.mod + ')">&larr; Leave test</button>' +
+    '<div class="panel pad" style="margin-top:18px">' +
+    '<div class="qmeta"><span>Module ' + (state.mod+1) + ' &middot; ' + m.title + '</span>' +
+    '<span>Question ' + (state.qi+1) + ' of ' + m.qs.length + '</span></div>' +
+    '<div class="qbar"><i style="width:' + ((state.qi)/m.qs.length*100) + '%"></i></div>' +
+    '<p class="qtext">' + q.q + '</p>';
+
+  if (isFill(q)){
+    h += '<input class="fill" id="fillBox" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer (' + q.hint + ')">';
+  } else {
+    for (var o=0;o<q.o.length;o++){
+      var cls = "opt";
+      if (state.checked){
+        if (o === q.a) cls += " right";
+        else if (o === state.picked) cls += " wrong";
+      } else if (o === state.picked) cls += " sel";
+      h += '<button class="' + cls + '" ' + (state.checked ? 'disabled' : '') +
+           ' onclick="pick(' + o + ')"><span class="key">' + LETTERS[o] + '</span>' + q.o[o] + '</button>';
+    }
+  }
+
+  h += '<div id="fb"></div><div class="row" id="actions"></div></div>';
+  app.innerHTML = h;
+  paintActions();
+  if (isFill(q)){
+    var box = document.getElementById("fillBox");
+    if (box){
+      box.focus();
+      box.addEventListener("keydown", function(ev){ if (ev.key === "Enter") checkAnswer(); });
+    }
+  }
+}
+
+function pick(o){
+  if (state.checked) return;
+  state.picked = o;
+  renderQuestion();
+}
+
+function paintActions(){
+  var q = MODULES[state.mod].qs[state.qi];
+  var el = document.getElementById("actions");
+  if (!state.checked){
+    var dis = (!isFill(q) && state.picked === null) ? "disabled" : "";
+    el.innerHTML = '<button class="btn" ' + dis + ' onclick="checkAnswer()">Check answer</button>';
+  } else {
+    var last = state.qi === MODULES[state.mod].qs.length - 1;
+    el.innerHTML = '<button class="btn" onclick="nextQ()">' + (last ? 'See my result' : 'Next question') + '</button>';
+  }
+}
+
+function checkAnswer(){
+  if (state.checked) return;
+  var m = MODULES[state.mod], q = m.qs[state.qi], ok, given, why;
+
+  if (isFill(q)){
+    var box = document.getElementById("fillBox");
+    given = box ? box.value : "";
+    if (!norm(given)) { box.focus(); return; }
+    ok = q.acc.indexOf(norm(given)) !== -1;
+    why = q.w;
+  } else {
+    if (state.picked === null) return;
+    given = q.o[state.picked];
+    ok = state.picked === q.a;
+    why = q.w[state.picked];
+  }
+
+  state.checked = true;
+  state.results.push({ q:q.q, ok:ok, given:given, right:isFill(q) ? q.a : q.o[q.a], why:why, tip:q.tip });
+
+  if (isFill(q)) {
+    var b = document.getElementById("fillBox");
+    if (b){ b.disabled = true; b.style.borderColor = ok ? "var(--good)" : "var(--bad)"; }
+  } else {
+    renderQuestionKeepFeedback();
+  }
+  showFeedback(q, ok, given, why);
+  paintActions();
+}
+
+function renderQuestionKeepFeedback(){
+  var m = MODULES[state.mod], q = m.qs[state.qi];
+  var opts = app.querySelectorAll(".opt");
+  for (var o=0;o<opts.length;o++){
+    opts[o].disabled = true;
+    opts[o].className = "opt" + (o === q.a ? " right" : (o === state.picked ? " wrong" : ""));
+  }
+}
+
+function showFeedback(q, ok, given, why){
+  var fb = document.getElementById("fb");
+  var h = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' +
+    '<div class="hd ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Correct' : 'Not quite') + '</div>';
+  if (isFill(q)){
+    if (!ok) h += '<p>You wrote <b>' + given + '</b>. The correct answer is <b>' + q.a + '</b>.</p>';
+    else h += '<p>The answer is <b>' + q.a + '</b>.</p>';
+    h += '<p>' + why + '</p>';
+  } else {
+    h += '<p><b>' + LETTERS[state.picked] + ') ' + q.o[state.picked] + '</b> &mdash; ' + why + '</p>';
+    if (!ok){
+      h += '<p>The correct answer is <b>' + LETTERS[q.a] + ') ' + q.o[q.a] + '</b>. ' + q.w[q.a].replace(/^Correct\.\s*/,'') + '</p>';
+    }
+  }
+  if (q.tip) h += '<div class="tip">Rule to remember: ' + q.tip + '</div>';
+  h += '</div>';
+  fb.innerHTML = h;
+}
+
+function nextQ(){
+  var m = MODULES[state.mod];
+  if (state.qi === m.qs.length - 1){ renderResult(); return; }
+  state.qi++; state.picked = null; state.checked = false;
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+
+/* ---------- result ---------- */
+function renderResult(){
+  var m = MODULES[state.mod];
+  var score = 0;
+  for (var i=0;i<state.results.length;i++) if (state.results[i].ok) score++;
+  var prev = progress[state.mod];
+  progress[state.mod] = { score: prev ? Math.max(prev.score, score) : score,
+                          attempts: (prev ? prev.attempts : 0) + 1 };
+
+  var verdict;
+  if (score === 10) verdict = "Perfect. This module is behind you. Move on to the next one.";
+  else if (score >= 8) verdict = "Mastered. Read the two explanations below once more and you are done here.";
+  else if (score >= 5) verdict = "Halfway there. Go back to the lesson, then retake this test.";
+  else verdict = "This one needs another pass. Reread the lesson slowly, then try again.";
+
+  var h = '<button class="back" onclick="goHome()">&larr; All modules</button>' +
+    '<h1>Module ' + (state.mod+1) + " result</h1>" +
+    '<div class="panel pad"><div class="score">' + score + '<small> / 10</small></div>' +
+    '<p style="margin:10px 0 0;color:var(--muted)">' + verdict + '</p>' +
+    '<div class="row"><button class="btn" onclick="startTest(' + state.mod + ')">Retake this test</button>' +
+    '<button class="btn ghost" onclick="openModule(' + state.mod + ')">Reread the lesson</button>';
+  if (state.mod < MODULES.length - 1){
+    h += '<button class="btn ghost" onclick="openModule(' + (state.mod+1) + ')">Next module &rarr;</button>';
+  } else {
+    h += '<button class="btn ghost" onclick="goHome()">Back to all modules</button>';
+  }
+  h += '</div></div>';
+
+  h += '<h2>What to fix</h2><div class="panel pad">';
+  var wrongCount = 0;
+  for (var r=0;r<state.results.length;r++){
+    var res = state.results[r];
+    if (res.ok) continue;
+    wrongCount++;
+    h += '<div class="review"><div class="q">' + (r+1) + '. ' + res.q + '</div>' +
+         '<div class="ans">You said <s>' + res.given + '</s> &nbsp; Correct: <b>' + res.right + '</b></div>' +
+         '<p style="margin:8px 0 0;font-size:15.5px">' + res.why + '</p>' +
+         (res.tip ? '<p style="margin:6px 0 0;font-size:15px;color:var(--muted)">Rule: ' + res.tip + '</p>' : '') +
+         '</div>';
+  }
+  if (!wrongCount){
+    h += '<p style="margin:0;color:var(--muted)">Nothing to fix. You answered every question correctly.</p>';
+  }
+  h += '</div>';
+  app.innerHTML = h;
+  topProgress();
+  window.scrollTo(0,0);
+}
+
+renderHome();
+</script>
+</body>
+</html>
